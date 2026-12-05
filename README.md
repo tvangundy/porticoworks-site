@@ -18,7 +18,13 @@ No build tools or dependencies. Preview with `task preview` (http://localhost:43
 
 ## Publish on the cluster
 
-From **portico-public**, context `edge-public-cluster`:
+From this repo (wraps **portico-public**; needs sibling checkout and `edge-public-cluster`):
+
+```bash
+task deploy
+```
+
+Same flow from **portico-public**:
 
 ```bash
 STUDIO_PUBLISH=1 task public:deploy-studio

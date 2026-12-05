@@ -1,5 +1,5 @@
 # https://taskfile.dev
-# Static GitHub Pages site for porticoworks.dev. No build step.
+# Static studio site for porticoworks.dev. Preview locally; deploy via portico-public.
 version: "3"
 
 tasks:
@@ -11,8 +11,10 @@ tasks:
         echo "porticoworks-site — studio site for porticoworks.dev"
         echo ""
         echo "  task preview    — http://localhost:4323"
+        echo "  task deploy     — publish image + deploy https://porticoworks.dev"
         echo ""
-        echo "No build. Edit index.html and styles.css, then refresh the browser."
+        echo "No build for preview. Edit index.html and styles.css, then refresh."
+        echo "Deploy needs sibling portico-public (edge-public-cluster) and Docker/GHCR."
 
   preview:
     desc: Preview the static site at http://localhost:4323
@@ -22,3 +24,38 @@ tasks:
         PORT="{{.PORT | default "4323"}}"
         echo "Preview http://localhost:${PORT}"
         exec python3 -m http.server "${PORT}" --bind 0.0.0.0
+
+  deploy:
+    desc: Publish image and deploy to https://porticoworks.dev (via portico-public)
+    cmds:
+      - |
+        set -euo pipefail
+        SITE_ROOT="{{.ROOT_DIR}}"
+        PUBLIC_ROOT="${PORTICO_PUBLIC_ROOT:-${SITE_ROOT}/../portico-public}"
+        if [[ ! -f "${PUBLIC_ROOT}/Taskfile.yml" ]]; then
+          echo "Error: portico-public not found at ${PUBLIC_ROOT}" >&2
+          echo "  Keep portico-public as a sibling of porticoworks-site, or set PORTICO_PUBLIC_ROOT." >&2
+          exit 1
+        fi
+        SITE_ROOT="$(cd "${SITE_ROOT}" && pwd)"
+        PUBLIC_ROOT="$(cd "${PUBLIC_ROOT}" && pwd)"
+        cd "${PUBLIC_ROOT}"
+        export WINDSOR_PROJECT_ROOT="${PUBLIC_ROOT}"
+        if ! windsor set context edge-public-cluster >/dev/null; then
+          echo "Error: windsor set context edge-public-cluster failed in ${PUBLIC_ROOT}" >&2
+          exit 1
+        fi
+        # Task subprocess has no prompt hook — load context env for this shell.
+        hook="$(windsor env --hook --decrypt 2>/dev/null || true)"
+        if ! printf '%s\n' "${hook}" | grep -q '^export '; then
+          hook="$(windsor env --hook 2>/dev/null || true)"
+        fi
+        if [[ -n "${hook}" ]]; then
+          # shellcheck disable=SC1090
+          eval "${hook}"
+        fi
+        export WINDSOR_PROJECT_ROOT="${PUBLIC_ROOT}"
+        export STUDIO_SITE_ROOT="${SITE_ROOT}"
+        export STUDIO_PUBLISH="${STUDIO_PUBLISH:-1}"
+        echo "━━━ porticoworks-site → portico-public public:deploy-studio (STUDIO_PUBLISH=${STUDIO_PUBLISH}) ━━━"
+        task public:deploy-studio

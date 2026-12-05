@@ -267,7 +267,7 @@ h1 em {
 .agents-controls button:hover { background: rgba(0, 200, 224, 0.12); }
 .agents-controls button[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
 
-.about, .contact {
+.about, .start, .contact {
   display: grid;
   grid-template-columns: .55fr 1.45fr;
   gap: 40px;
@@ -275,18 +275,29 @@ h1 em {
   border-top: 1px solid var(--line);
 }
 .section-number { color: var(--green); }
-.about h2, .contact h2, .section-heading h2 {
+.about h2, .start h2, .contact h2, .section-heading h2 {
   margin-bottom: 30px;
   font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   letter-spacing: -.03em;
 }
-.about div { max-width: 770px; }
-.about div > p, .contact div > p {
+.about div, .start div { max-width: 770px; }
+.about div > p, .start div > p, .contact div > p {
   max-width: 650px;
   color: var(--muted);
   font-size: 1.05rem;
 }
-.about div > p + p { margin-top: 1.1rem; }
+.about div > p + p, .start div > p + p { margin-top: 1.1rem; }
+.start .cta-lede {
+  margin-top: 1.6rem;
+  color: var(--ink);
+}
+.start .cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-top: 24px;
+}
 .products {
   padding: 110px 38px;
   background: var(--surface);
@@ -439,7 +450,7 @@ footer p { margin: 0; }
   .hero { min-height: auto; grid-template-columns: 1fr; padding: 64px 22px; }
   .hero-art { min-height: 0; order: -1; }
   .agents-panel svg { width: min(360px, 92vw); }
-  .about, .contact { grid-template-columns: 1fr; padding: 78px 22px; }
+  .about, .start, .contact { grid-template-columns: 1fr; padding: 78px 22px; }
   .products { padding: 78px 22px; }
   .section-heading { display: block; }
   .product-card { grid-template-columns: 1fr; padding: 30px; }
