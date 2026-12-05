@@ -116,7 +116,7 @@
     item.className = "agents-legend-item";
     item.innerHTML =
       `<span class="swatch" style="background:${color.hex}"></span>` +
-      `<span><strong>${host.name}</strong>'s agent</span>` +
+      `<span><strong>${host.name}</strong>'s Portico</span>` +
       `<span class="who">${members.map((m) => m.name).join(", ")}</span>`;
     legend.appendChild(item);
 
