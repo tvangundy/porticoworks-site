@@ -2,7 +2,7 @@
 
 Static site for [porticoworks.dev](https://porticoworks.dev)—the studio home for Portico Works—served from the edge public cluster (`task public:deploy-studio` in **portico-public**). `www.porticoworks.dev` redirects to the apex.
 
-The essay on why home data matters lives at [porticonow.com](https://porticonow.com). The product experience lives at [web.porticoworks.dev](https://web.porticoworks.dev).
+The why-we-do-this page lives at [porticonow.com](https://porticonow.com). The product experience lives at [web.porticoworks.dev](https://web.porticoworks.dev).
 
 ## Update the site
 
