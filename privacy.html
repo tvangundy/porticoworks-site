@@ -6,6 +6,20 @@
     <meta name="description" content="Privacy policy for Portico: accounts, invitations, the mobile app, Cloud Agents, and Edge Agents.">
     <meta name="theme-color" content="#050505">
     <title>Privacy | Portico Works</title>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "granted",
+        security_storage: "granted",
+        wait_for_update: 500
+      });
+    </script>
+
     <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
     <link rel="icon" href="favicon.png" type="image/png">
@@ -31,7 +45,7 @@
     <main class="legal-page" id="top">
       <p class="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p class="legal-lede">Last updated: 1 November 2026. This policy covers <strong>Portico</strong>: the mobile app (Android package <code>com.porticoworks.mobile</code>), accounts and invitations, Cloud Agents we host, Edge Agents you run, and related services at <code>porticoworks.dev</code>.</p>
+      <p class="legal-lede">Last updated: 22 December 2026. This policy covers <strong>Portico</strong>: the mobile app (Android package <code>com.porticoworks.mobile</code>), accounts and invitations, Cloud Agents we host, Edge Agents you run, related services at <code>porticoworks.dev</code>, and the public websites <code>porticonow.com</code>, <code>ourportico.com</code>, <code>web.porticoworks.dev</code>, and <code>porticoworks.dev</code>.</p>
 
       <section aria-labelledby="who-title">
         <h2 id="who-title">Who we are</h2>
@@ -66,7 +80,22 @@
           <li><strong>Device and tunnel</strong>: a WireGuard public key, tunnel endpoints, and diagnostics you or a host send for support.</li>
           <li><strong>Notifications</strong>: if you allow alerts, a push token for that device so the agent or our notification service can deliver them.</li>
           <li><strong>Operations</strong>: logs of errors and connectivity so we can keep the service reliable. We do not sell personal information.</li>
+          <li><strong>Public website analytics</strong>: if you allow analytics cookies, Google Analytics and Google Tag Manager record page views and the events listed below. We use that to learn which public pages help people understand Portico. We do not use website analytics for advertising.</li>
         </ul>
+      </section>
+
+      <section aria-labelledby="websites-title">
+        <h2 id="websites-title">Public websites and cookies</h2>
+        <p>The public sites ask before any analytics tag loads. Essential cookies and local storage keep the site working and remember your cookie choice on that domain. Analytics cookies load only after you choose Allow analytics.</p>
+        <p>If you allow analytics, we measure:</p>
+        <ul>
+          <li>Which sections you actually see, and how long a section stays in view.</li>
+          <li>Whether you explore diagrams and product screenshots.</li>
+          <li>Which navigation links you use, including links among porticonow.com, ourportico.com, web.porticoworks.dev, and porticoworks.dev.</li>
+          <li>Whether you open Quick Start, start a beta sign-up, tap to open a beta sign-up email, or tap a contact address.</li>
+        </ul>
+        <p>Tracked links keep the site and path only. Query strings, fragments, invitation tokens, and email addresses are not sent. Cross-domain measurement can join those visits into one session across the public websites after you allow analytics. Each domain still asks for its own cookie choice, because browser storage is separate. Google processes this data for us. Google Signals and ads personalization stay off.</p>
+        <p>You can choose Essential only, reopen Cookie settings in the footer, or send a Global Privacy Control signal. Choosing Essential only stops further analytics collection on that page, including automatic measurement. Global Privacy Control overrides a previous analytics grant and keeps analytics off. Account, invite, sign-in, and deletion pages do not load website analytics.</p>
       </section>
 
       <section aria-labelledby="ai-title">
@@ -88,6 +117,7 @@
           <li>Provide the private connection, including relay when someone connects from outside the local network. Relay carries encrypted traffic. It is not where lists, messages, or files are stored.</li>
           <li>Deliver notifications you allow, take payments, operate backups, and secure and improve the service.</li>
           <li>Respond to support requests you send us.</li>
+          <li>Understand how people use the public websites, only if you allow analytics cookies.</li>
         </ul>
       </section>
 
@@ -97,7 +127,7 @@
         <ul>
           <li>With people on an invitation, limited to what that invitation includes. The person who runs the agent can see who they invited and, on that agent, what those people add.</li>
           <li>With a sponsor, for a sponsored account: sign-in security, friend approvals, invitations, and supervision stage. Sponsoring an account does not give the sponsor the lists, messages, or files on that person’s agent.</li>
-          <li>With infrastructure providers that process data for us, including Stripe for payments and a push-notification provider for alerts.</li>
+          <li>With infrastructure providers that process data for us, including Stripe for payments, a push-notification provider for alerts, and Google for website analytics when you allow it.</li>
           <li>With the model provider the host configures, when Portico AI is on, limited to the prompt for that request.</li>
           <li>When required by law.</li>
         </ul>
@@ -117,7 +147,7 @@
 
       <section aria-labelledby="rights-title">
         <h2 id="rights-title">Your choices</h2>
-        <p>You can decline an invitation, leave one you accepted, disconnect the tunnel, turn off notifications, or uninstall the app. The person who runs an agent chooses who is invited and what each invitation includes. You can ask us to delete account data we hold.</p>
+        <p>You can decline an invitation, leave one you accepted, disconnect the tunnel, turn off notifications, or uninstall the app. The person who runs an agent chooses who is invited and what each invitation includes. You can ask us to delete account data we hold. On the public websites you can refuse analytics cookies or change that choice later in Cookie settings.</p>
       </section>
 
       <section aria-labelledby="changes-title">
@@ -142,9 +172,10 @@
         <span>Portico Works</span>
       </a>
       <p>© <span id="year">2026</span> Portico Works, LLC.</p>
-      <p><a class="text-link" href="/privacy">Privacy</a></p>
+      <p><a class="text-link" href="/privacy">Privacy</a> · <button type="button" class="portico-cookie-settings" data-cookie-settings>Cookie settings</button></p>
     </footer>
 
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="/js/portico-measure.js" defer></script>
   </body>
 </html>

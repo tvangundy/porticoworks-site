@@ -16,6 +16,8 @@ The why-we-do-this page lives at [porticonow.com](https://porticonow.com). The p
 
 No build tools or dependencies. Preview with `task preview` (http://localhost:4323). Override the port with `task preview PORT=8080`.
 
+Google Tag Manager (`GTM-MBM6CBSD`) loads only after a visitor allows analytics cookies. The same container is used on porticonow.com, ourportico.com, and web.porticoworks.dev. Global Privacy Control and Essential only keep analytics off. Tracked URLs omit query strings, fragments, and email addresses. Local preview stays quiet unless the URL includes `?analytics_debug=1`. Deletion pages do not load analytics.
+
 ## Publish on the cluster
 
 From this repo (wraps **portico-public**; needs sibling checkout and `edge-public-cluster`):
