@@ -143,6 +143,9 @@
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+  }
+
+  function applyPrivacyPageContext() {
     gtag("set", { linker: { domains: LINKER_DOMAINS, accept_incoming: true } });
     gtag("set", { allow_google_signals: false, allow_ad_personalization_signals: false });
     gtag("set", {
@@ -150,6 +153,47 @@
       page_path: sanitizePagePath(location.pathname),
       page_referrer: document.referrer ? sanitizeTrackedUrl(document.referrer) : "",
     });
+    if (debug()) gtag("set", { debug_mode: true });
+  }
+
+  function configureGoogleTag() {
+    if (window.__porticoGaConfigured) return;
+    window.__porticoGaConfigured = true;
+    applyPrivacyPageContext();
+    gtag("js", new Date());
+    var config = {
+      send_page_view: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      linker: { domains: LINKER_DOMAINS, accept_incoming: true },
+      page_location: sanitizedPageLocation(),
+      page_path: sanitizePagePath(location.pathname),
+      page_referrer: document.referrer ? sanitizeTrackedUrl(document.referrer) : "",
+    };
+    if (debug()) config.debug_mode = true;
+    gtag("config", GA_ID, config);
+  }
+
+  function gtmReady() {
+    return !!(
+      window.google_tag_manager &&
+      (window.google_tag_manager[GTM_ID] || window.google_tag_manager[GA_ID])
+    );
+  }
+
+  function whenGtmReady(cb) {
+    if (gtmReady()) {
+      cb();
+      return;
+    }
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (gtmReady() || tries >= 50) {
+        clearInterval(timer);
+        cb();
+      }
+    }, 100);
   }
 
   function haltMeasurement() {
@@ -168,6 +212,7 @@
     if (!isPublicHost() && !debug()) return;
     resumeMeasurement();
     grantConsentSignals();
+    configureGoogleTag();
     if (window.__porticoGtmLoaded) return;
     window.__porticoGtmLoaded = true;
     window.dataLayer.push({
@@ -514,9 +559,13 @@
     loadGtm();
     if (started) return;
     started = true;
-    wireSections();
-    wireClicks();
-    wirePageEvents();
+    whenGtmReady(function () {
+      if (!analyticsAllowed()) return;
+      applyPrivacyPageContext();
+      wireSections();
+      wireClicks();
+      wirePageEvents();
+    });
   }
 
   function boot() {
